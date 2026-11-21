@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pickfoo.store",
+      "sha256_cert_fingerprints": [
+        "33:F2:A1:D6:10:D1:B6:A1:C6:B1:B2:D0:C5:B1:57:50:64:4B:D3:FD:AB:E8:E0:45:7D:DA:5F:AA:59:CC:66:15",
+        "D8:83:94:80:AF:8D:6E:42:22:D7:74:73:59:E7:1E:43:79:4C:C4:43:FF:22:F6:9E:06:A4:84:75:2F:EA:92:F1"
+      ]
+    }
+  }
+]
