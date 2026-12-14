@@ -8,6 +8,7 @@ import {
 	SITE_URL,
 	buildPageMetadata,
 } from "@/lib/seo";
+import { getCategories, getRestaurants } from "@/lib/api";
 
 type GoPageProps = {
 	params: Promise<{ slug?: string[] }>;
@@ -19,6 +20,8 @@ function describePath(slug: string[] | undefined): string {
 	switch (head) {
 		case "r":
 			return id ? "Open this restaurant in the Pickfoo app" : "Restaurant";
+		case "c":
+			return id ? "Browse this category in the Pickfoo app" : "Pickfoo";
 		case "d":
 			return id ? "Open this dish in the Pickfoo app" : "Dish";
 		case "cart":
@@ -36,6 +39,21 @@ function describePath(slug: string[] | undefined): string {
 	}
 }
 
+/** Uses the real restaurant / category name when the link points at one. */
+async function describeLink(slug: string[] | undefined): Promise<string> {
+	const [head, rawId] = slug ?? [];
+	const id = rawId ? decodeURIComponent(rawId) : "";
+	if (head === "c" && id) {
+		const c = (await getCategories()).find((x) => x.slug === id || x.id === id);
+		if (c) return `Order ${c.name} in the Pickfoo app`;
+	}
+	if (head === "r" && id) {
+		const r = (await getRestaurants()).find((x) => x.id === id);
+		if (r) return `Order from ${r.name} in the Pickfoo app`;
+	}
+	return describePath(slug);
+}
+
 export async function generateMetadata({
 	params,
 }: GoPageProps): Promise<Metadata> {
@@ -44,7 +62,7 @@ export async function generateMetadata({
 	return {
 		...buildPageMetadata({
 			title: "Open in Pickfoo",
-			description: describePath(slug),
+			description: await describeLink(slug),
 			path,
 		}),
 		robots: { index: false, follow: false },
@@ -55,15 +73,15 @@ export default async function GoDeepLinkFallbackPage({ params }: GoPageProps) {
 	const { slug } = await params;
 	const path = `/go${slug?.length ? `/${slug.join("/")}` : ""}`;
 	const appLink = `${SITE_URL}${path}`;
-	const headline = describePath(slug);
+	const headline = await describeLink(slug);
 
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-2xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-2xl">
 			<div className="text-center space-y-6">
-				<p className="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-bold uppercase tracking-wider">
+				<p className="inline-block px-4 py-1.5 bg-primary/10 border border-border rounded-full text-leaf text-sm font-bold uppercase tracking-wider">
 					Open in app
 				</p>
-				<h1 className="text-3xl md:text-4xl font-bold font-outfit">
+				<h1 className="text-3xl md:text-4xl font-display font-semibold">
 					{headline}
 				</h1>
 				<p className="text-muted-foreground text-base leading-relaxed max-w-lg mx-auto">
@@ -81,7 +99,7 @@ export default async function GoDeepLinkFallbackPage({ params }: GoPageProps) {
 					</a>
 					<a
 						href={APP_DOWNLOAD_URL}
-						className="inline-flex items-center justify-center rounded-xl border border-primary/25 px-6 py-3 text-sm font-bold hover:bg-primary/5 transition"
+						className="inline-flex items-center justify-center rounded-xl border border-border px-6 py-3 text-sm font-bold hover:bg-primary/5 transition"
 					>
 						Get the app
 					</a>

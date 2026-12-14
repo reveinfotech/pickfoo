@@ -1,185 +1,137 @@
-import Image from "next/image";
 import Link from "next/link";
-import { JsonLd } from "@/components/JsonLd";
-import { FaqAccordion } from "@/components/FaqAccordion";
-import { Button } from "@/components/ui/button";
-import { faqPageSchema } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
-import { HeroBackground } from "./HeroBackground";
+import { AppCta } from "@/components/AppCta";
+import { AppDownloadButtons } from "@/components/AppDownloadButtons";
+import { DishImage } from "@/components/DishImage";
+import { FaqSection } from "@/components/FaqSection";
+import { PageHero } from "@/components/PageHero";
+import { DISHES, type Dish } from "@/lib/dishes";
+import { SERVICE_RADIUS_KM } from "@/lib/seo";
 
 const localFaqs = [
 	{
 		question: "What is Wayanad famous for when it comes to food?",
 		answer:
-			"Wayanad's food culture comes from what grows in the hills around it, estate produce, home-style cooking, and restaurants that have been serving this district for years. It's less about any one dish and more about how deeply the food here is tied to the land.",
+			"Wayanad's food comes from what grows in its hills: pepper, cardamom, coffee and tea from the estates, plus home-style Kerala cooking and Malabar favourites like biryani, al faham and porotta with beef or chicken curry.",
 	},
 	{
 		question: "Where can I get Wayanad special food delivered?",
 		answer:
-			"Pickfoo connects you to restaurants across Wayanad serving the kind of food this district is known for, starting in Mananthavady and growing from there.",
+			"On Pickfoo. The app connects you to restaurants serving the food Wayanad is known for, from Kerala meals to biryani, grills and fresh juices, starting in Mananthavady. See the full list at pickfoo.in/restaurants.",
 	},
 	{
 		question: "Does Pickfoo offer home delivery in Wayanad?",
-		answer:
-			"Yes, starting from Mananthavady and reaching about 25 km around it, with plans to expand further across Wayanad over time.",
+		answer: `Yes. Pickfoo offers home delivery across Mananthavady and up to about ${SERVICE_RADIUS_KM} km around it, including homestays and resorts, and is expanding across Wayanad over time.`,
 	},
 	{
 		question: "What are the best food spots in Wayanad?",
 		answer:
-			"They're the kind of places usually found through word of mouth. Pickfoo's restaurant list is our attempt at gathering the ones actually worth ordering from, all in one app.",
+			"The best food spots in Wayanad are usually found by word of mouth. Pickfoo gathers the ones locals actually rate into one app, with ratings and today's opening hours, starting with Mananthavady.",
 	},
 	{
 		question: "Which are the best restaurants in Wayanad on Pickfoo?",
 		answer:
-			"The current list is centered on Mananthavady and nearby areas. You'll find the full, up-to-date selection inside the app.",
+			"Pickfoo's restaurants are centred on Mananthavady and nearby areas such as Thonichal, Dwaraka, 4th Mile and 5th Mile. The full, up-to-date list with ratings is at pickfoo.in/restaurants and in the app.",
 	},
 	{
 		question: "Is online food delivery available across all of Wayanad?",
-		answer:
-			"Not yet across the whole district. Pickfoo launched in Mananthavady and currently covers about 25 km around it. Wider Wayanad coverage is the next stage of our growth.",
+		answer: `Not yet across the whole district. Pickfoo launched in Mananthavady and covers about ${SERVICE_RADIUS_KM} km around it. Wider Wayanad coverage is the next stage of our growth.`,
+	},
+];
+
+const chapters: {
+	eyebrow: string;
+	title: string;
+	body: string[];
+	dish: Dish;
+	side: Dish;
+	tint: string;
+}[] = [
+	{
+		eyebrow: "The food",
+		title: "A district that cooks differently",
+		body: [
+			"Ask anyone who grew up here: food in Wayanad tastes the way it does because of what grows around it. Estate-grown pepper and cardamom, hill produce, and recipes passed down rather than looked up.",
+			"That is what Wayanad is famous for: Kerala meals, Malabar biryani, al faham and estate tea and coffee. Restaurants in Wayanad cook with what's actually available here, and Pickfoo's job is to make it easy to reach the ones doing it well.",
+		],
+		dish: DISHES.chilliPrawns,
+		side: DISHES.juices,
+		tint: "bg-lime-soft",
+	},
+	{
+		eyebrow: "Where to eat",
+		title: "Where to actually eat well in Wayanad",
+		body: [
+			"'Where's good to eat around here?' usually gets answered by a person: a cousin, a neighbour, someone who's tried the place. Pickfoo gathers the best food spots in Wayanad, the ones locals actually rate, into one list.",
+			"We're starting in Mananthavady, where we know the restaurants and the streets well enough to get it right, before spreading further out.",
+		],
+		dish: DISHES.pizza,
+		side: DISHES.bubbleTea,
+		tint: "bg-secondary",
+	},
+	{
+		eyebrow: "Delivery",
+		title: "Home delivery in Wayanad, done properly",
+		body: [
+			"Wayanad's food has always been worth seeking out; getting it delivered was the hard part. Online food delivery in Wayanad with Pickfoo means real restaurant listings, tracking you can see, and no more memorising ten phone numbers.",
+			`Right now that means delivery across Mananthavady and about ${SERVICE_RADIUS_KM} km around it. As more restaurants and riders join, the range keeps growing.`,
+		],
+		dish: DISHES.mandi,
+		side: DISHES.fries,
+		tint: "bg-lime-soft",
 	},
 ];
 
 export default function WayanadPage() {
 	return (
 		<>
-			<JsonLd data={faqPageSchema(localFaqs)} />
-			<section className="relative h-[80vh] flex items-center overflow-hidden">
-				<HeroBackground />
-				<div className="container-premium relative z-20 max-w-4xl pt-20">
-					<h1 className="text-4xl md:text-6xl font-bold font-outfit mb-6 leading-tight text-white">
-						Online Food Delivery in{" "}
-						<span className="text-primary italic">Wayanad</span>
-					</h1>
-					<p className="text-xl text-white/80 leading-relaxed">
-						Wayanad isn&apos;t just known for its hills and greenery, it has a
-						food culture that&apos;s been shaped by this land for generations.
-						Pickfoo brings that to your door, with online food delivery in
-						Wayanad starting right here in Mananthavady.
-					</p>
-				</div>
-				<div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
-			</section>
+			<PageHero
+				crumbs={[{ name: "Wayanad", path: "/wayanad" }]}
+				eyebrow="Wayanad, Kerala"
+				title={
+					<>
+						Online food delivery in <em className="mark">Wayanad</em>
+					</>
+				}
+				lede="Home delivery in Wayanad from the best restaurants in the district. Wayanad isn't only known for its hills: it has a food culture shaped by this land for generations, and Pickfoo brings it to your door, beginning with Mananthavady."
+				dish={DISHES.meals}
+				sideDish={DISHES.mojito}
+			>
+				<AppDownloadButtons />
+			</PageHero>
 
-			<div className="pt-20 pb-20">
-
-				<section className="container-premium mb-20">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-						<div>
-							<h2 className="text-3xl font-bold font-outfit mb-4 text-primary">
-								A Place That Cooks Differently
-							</h2>
-							<p className="text-muted-foreground leading-relaxed mb-4">
-								Ask anyone who&apos;s grown up here and they&apos;ll tell you,
-								the food in Wayanad tastes the way it does because of what
-								grows around it. Estate-grown spices, hill produce, recipes
-								that have been passed down rather than looked up. Restaurants
-								across the district cook with what&apos;s actually available
-								here, not what&apos;s convenient to ship in.
-							</p>
-							<p className="text-muted-foreground leading-relaxed">
-								That&apos;s the part Pickfoo is trying to get right, not just
-								delivering food, but making it easy to actually reach the
-								restaurants doing this well, wherever they happen to be in
-								town.
-							</p>
-						</div>
-						<div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden">
-							<Image
-								src="/images/fresh.png"
-								alt="Fresh Wayanad spices and hill produce in a wooden basket"
-								fill
-								className="object-cover"
-								sizes="(max-width: 1024px) 100vw, 50vw"
-							/>
-						</div>
-					</div>
-				</section>
-
-				<section className="container-premium mb-20">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-						<div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden order-2 lg:order-1">
-							<Image
-								src="/images/hero-fastfood.png"
-								alt="A meal looking out over the hills of Wayanad"
-								fill
-								className="object-cover"
-								sizes="(max-width: 1024px) 100vw, 50vw"
-							/>
-						</div>
-						<div className="order-1 lg:order-2">
-							<h2 className="text-3xl font-bold font-outfit mb-4 text-primary">
-								Where to Actually Eat Well in Wayanad
-							</h2>
-							<p className="text-muted-foreground leading-relaxed mb-4">
-								If you&apos;ve ever asked someone &ldquo;where&apos;s good to
-								eat around here,&rdquo; you know the answer usually comes from
-								a person, not an app, a cousin, a neighbour, someone who&apos;s
-								actually tried the place. Pickfoo is trying to be that, just
-								in an app: some of the best restaurants in Wayanad and the
-								food spots people here actually rate, gathered in one place
-								instead of scattered across word of mouth.
-							</p>
-							<p className="text-muted-foreground leading-relaxed">
-								We&apos;re starting in Mananthavady, where we know the
-								restaurants and the streets well enough to get it right,
-								before spreading further out.
-							</p>
-						</div>
-					</div>
-				</section>
-
-				<section className="container-premium mb-20">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-						<div>
-							<h2 className="text-3xl font-bold font-outfit mb-4 text-primary">
-								Home Delivery in Wayanad, Done Properly
-							</h2>
-							<p className="text-muted-foreground leading-relaxed mb-4">
-								Wayanad&apos;s food has always been worth seeking out, getting
-								it delivered has been the hard part. Pickfoo is building
-								toward home delivery in Wayanad that actually works here: real
-								restaurant listings, order tracking you can see, and no need
-								to memorize ten different phone numbers just to eat well.
-							</p>
-							<p className="text-muted-foreground leading-relaxed mb-6">
-								Right now, that means a growing list of restaurants reachable
-								through Pickfoo starting from Mananthavady, with delivery
-								reaching roughly 25 km around town. As more restaurants and
-								delivery partners join, that range keeps expanding across the
-								district.
-							</p>
-							<div className="border-l-2 border-primary pl-5 py-1">
-								<p className="text-foreground leading-relaxed mb-4 text-primary">
-									Looking for delivery in Mananthavady itself?
-								</p>
-								<Button asChild size="lg" className="rounded-full h-12 px-8 font-bold">
-									<Link href="/app">
-										Download the App Now
-										<ArrowRight className="ml-2 w-4 h-4" />
-									</Link>
-								</Button>
+			<div className="container-premium space-y-6 pb-8">
+				{chapters.map((c, i) => (
+					<section
+						key={c.title}
+						className="grid grid-cols-1 items-center gap-8 rounded-[2rem] border border-border bg-card p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12"
+					>
+						<div className={i % 2 ? "lg:order-2" : ""}>
+							<p className="eyebrow mb-4">{c.eyebrow}</p>
+							<h2 className="font-display text-3xl font-bold leading-[1.05] md:text-4xl">{c.title}</h2>
+							<div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
+								{c.body.map((p) => (
+									<p key={p.slice(0, 24)}>{p}</p>
+								))}
 							</div>
+							{i === chapters.length - 1 ? (
+								<Link href="/mananthavady" className="group mt-6 inline-flex items-center gap-2 font-semibold text-leaf">
+									Food delivery in Mananthavady
+									<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+								</Link>
+							) : null}
 						</div>
-						<div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden">
-							<Image
-								src="/images/delivery.png"
-								alt="A Pickfoo delivery partner riding through Wayanad"
-								fill
-								className="object-cover"
-								sizes="(max-width: 1024px) 100vw, 50vw"
-							/>
+						<div aria-hidden className={`relative mx-auto aspect-[4/3] w-full max-w-md rounded-[1.5rem] ${c.tint}`}>
+							<DishImage dish={c.dish} alt="" sizes="380px" className="absolute left-1/2 top-1/2 w-[78%] -translate-x-1/2 -translate-y-1/2" />
+							<DishImage dish={c.side} alt="" sizes="110px" className="absolute right-[4%] bottom-[4%] w-[26%] animate-float-slow" />
 						</div>
-					</div>
-				</section>
-
-				<section className="container-premium max-w-3xl">
-					<h2 className="text-3xl md:text-4xl font-bold font-outfit mb-8 text-center text-primary">
-						Frequently Asked Questions
-					</h2>
-					<FaqAccordion faqs={localFaqs} />
-				</section>
+					</section>
+				))}
 			</div>
+
+			<FaqSection faqs={localFaqs} title="Food delivery in Wayanad, answered" dish={DISHES.noodles} />
+
+			<AppCta />
 		</>
 	);
 }

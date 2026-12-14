@@ -3,20 +3,16 @@ import Image from "next/image";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AppDownloadButtons } from "@/components/AppDownloadButtons";
+import { PhoneMockup } from "@/components/PhoneMockup";
 import {
-	APP_DOWNLOAD_URL,
 	APP_STORE_URL,
 	PLAY_STORE_URL,
 	buildPageMetadata,
+	pageSeo,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-	...buildPageMetadata({
-		title: "Download Pickfoo | online delivery in wayanad",
-		description:
-			"Get online food delivery in Mananthavady and Wayanad, right from your phone. Browse restaurants, track your order live, and pay your way, download Pickfoo today.",
-		path: "/app",
-	}),
+	...buildPageMetadata(pageSeo.app),
 	robots: { index: true, follow: true },
 };
 
@@ -41,36 +37,50 @@ export default async function AppDownloadPage() {
 	}
 
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
-			<div className="text-center space-y-6">
-				<p className="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-bold uppercase tracking-wider">
-					Get the app
-				</p>
-				<h1 className="text-4xl md:text-5xl font-bold font-outfit">
-					Download <span className="text-primary italic">Pickfoo</span> | Online
-					 Food Delivery in <span className="text-primary italic">wayanad</span>
-				</h1>
-				<p className="text-muted-foreground text-lg leading-relaxed max-w-xl mx-auto">
-					Get online food delivery in Mananthavady and Wayanad, right from your phone. Browse restaurants, track your order live, and pay your way, download Pickfoo today.
-				</p>
-
-				<div className="flex justify-center pt-2">
-					<div className="rounded-2xl border border-primary/15 bg-white p-4 shadow-sm">
-						<Image
-							src="/qr-customer-app.png"
-							alt="QR code to download the Pickfoo customer app"
-							width={240}
-							height={240}
-							priority
-							className="rounded-lg"
-						/>
+		<section className="container-premium pt-24 pb-16 md:pt-32 md:pb-20">
+			<div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-24">
+				<div>
+					<p className="eyebrow mb-6">Get the app</p>
+					<h1 className="font-display text-4xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl">
+						Download <em className="mark">Pickfoo</em>, order in minutes
+					</h1>
+					<p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+						Online food delivery in Mananthavady and Wayanad, right from your phone.
+						Browse local restaurants, pay online and track your order live.
+					</p>
+					<div className="mt-10">
+						<AppDownloadButtons />
+					</div>
+					<div className="mt-12 flex items-center gap-5">
+						<div className="rounded-2xl bg-white p-3">
+							<Image
+								src="/qr-customer-app.png"
+								alt="QR code to download the Pickfoo customer app"
+								width={132}
+								height={132}
+								priority
+							/>
+						</div>
+						<p className="max-w-48 text-sm leading-relaxed text-muted-foreground">
+							On a computer? Scan this with your phone camera to get the app.
+						</p>
 					</div>
 				</div>
-
-				<div className="flex justify-center pt-4">
-					<AppDownloadButtons />
+				<div className="relative mx-auto h-[30rem] w-full max-w-md sm:h-[36rem]">
+					<div aria-hidden className="absolute inset-[10%] rounded-full bg-lime-soft" />
+					<PhoneMockup
+						src="/images/app-best-deals.webp"
+						alt="Pickfoo app: Best Deals screen with dishes on offer"
+						className="absolute top-10 left-[2%] w-[46%] -rotate-6"
+					/>
+					<PhoneMockup
+						src="/images/app-home-screen.webp"
+						alt="Pickfoo app home screen: search, offers and food categories"
+						priority
+						className="absolute top-0 right-[4%] w-[52%] rotate-3"
+					/>
 				</div>
 			</div>
-		</div>
+		</section>
 	);
 }

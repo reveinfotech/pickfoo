@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-3xl">
 			<p className="text-sm text-muted-foreground mb-2">
 				PICKFOO PRIVATE LIMITED — Governing Use of the Pickfoo App &amp; Website
 			</p>
-			<h1 className="text-4xl md:text-5xl font-bold font-outfit mb-4">Terms &amp; Conditions</h1>
+			<h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">Terms &amp; Conditions</h1>
 			<p className="text-muted-foreground text-sm mb-10">
 				Effective Date: 1 May 2025 &nbsp;|&nbsp; Last Updated: 5 May 2025
 			</p>
 
 			<div className="space-y-10 text-foreground/90 leading-relaxed">
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">1. Introduction &amp; Acceptance</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">1. Introduction &amp; Acceptance</h2>
 					<p className="text-muted-foreground mb-3">
 						These Terms and Conditions (&quot;Terms&quot;) constitute a legally binding agreement between you
 						and Pickfoo Private Limited (&quot;Pickfoo&quot;, &quot;we&quot;, &quot;us&quot;, or
@@ -36,7 +36,7 @@ export default function TermsPage() {
 						By downloading, installing, accessing, or using the Pickfoo mobile application or website
 						(collectively, the &quot;Platform&quot;), you confirm that you have read, understood, and agree
 						to be bound by these Terms and our{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>
 						. If you do not agree to these Terms, you must not use the Platform.
@@ -55,9 +55,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">2. Eligibility &amp; Account Registration</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">2. Eligibility &amp; Account Registration</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">2.1 Eligibility</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">2.1 Eligibility</h3>
 					<p className="text-muted-foreground mb-3">To use the Pickfoo Platform, you must:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>Be at least 18 years of age, or have the consent of a parent or legal guardian</li>
@@ -66,7 +66,7 @@ export default function TermsPage() {
 						<li>Not be prohibited from using the Platform under applicable law</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.2 Account Registration</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.2 Account Registration</h3>
 					<p className="text-muted-foreground mb-3">
 						You must create an account to place orders or access certain features. When registering, you agree
 						to:
@@ -79,7 +79,7 @@ export default function TermsPage() {
 							Notify us immediately at{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>{" "}
@@ -91,7 +91,7 @@ export default function TermsPage() {
 						liable for any loss or damage arising from your failure to maintain account security.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.3 Social Sign-In</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.3 Social Sign-In</h3>
 					<p className="text-muted-foreground">
 						You may register or log in using third-party social accounts (e.g., Google, Facebook). By doing
 						so, you authorise Pickfoo to access certain information from those platforms as permitted by your
@@ -101,9 +101,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">3. The Pickfoo Platform &amp; Services</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">3. The Pickfoo Platform &amp; Services</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">3.1 Nature of Services</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">3.1 Nature of Services</h3>
 					<p className="text-muted-foreground mb-6">
 						Pickfoo is a technology-enabled food delivery marketplace that connects Customers with Restaurant
 						Partners and Delivery Partners. Pickfoo acts as an intermediary platform and is not itself a food
@@ -111,7 +111,7 @@ export default function TermsPage() {
 						and the Restaurant Partner.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">3.2 Service Availability</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">3.2 Service Availability</h3>
 					<p className="text-muted-foreground mb-3">
 						The Platform and its services are available only in areas where Pickfoo operates. We reserve the
 						right to:
@@ -122,7 +122,7 @@ export default function TermsPage() {
 						<li>Limit the number of orders accepted during peak periods or adverse weather conditions</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">3.3 Restaurant Partner Listings</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">3.3 Restaurant Partner Listings</h3>
 					<p className="text-muted-foreground">
 						Menu items, prices, availability, preparation times, and restaurant details displayed on the
 						Platform are provided by Restaurant Partners. Pickfoo does not independently verify the accuracy of
@@ -132,9 +132,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">4. Placing Orders</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">4. Placing Orders</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">4.1 Order Process</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">4.1 Order Process</h3>
 					<p className="text-muted-foreground mb-3">When you place an order on Pickfoo:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>You are making an offer to purchase the selected items from the Restaurant Partner</li>
@@ -143,28 +143,28 @@ export default function TermsPage() {
 						<li>A Delivery Partner will be assigned to collect and deliver your order</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">4.2 Minimum Order Value</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">4.2 Minimum Order Value</h3>
 					<p className="text-muted-foreground mb-6">
 						Each Restaurant Partner may set a minimum order value that must be met before an order can be placed.
 						The applicable minimum order value will be displayed on the restaurant&apos;s page prior to
 						checkout.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">4.3 Order Accuracy</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">4.3 Order Accuracy</h3>
 					<p className="text-muted-foreground mb-6">
 						You are responsible for reviewing your order carefully before confirming it. Once an order is
 						confirmed and accepted by the Restaurant Partner, modifications may not be possible. Please contact
 						our support team immediately at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>{" "}
 						if you notice an error.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">4.4 Delivery Time</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">4.4 Delivery Time</h3>
 					<p className="text-muted-foreground">
 						Estimated delivery times displayed on the Platform are indicative only and may vary due to factors
 						including but not limited to traffic conditions, weather, order volume, and restaurant preparation
@@ -173,9 +173,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">5. Delivery</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">5. Delivery</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">5.1 Delivery Fee</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">5.1 Delivery Fee</h3>
 					<p className="text-muted-foreground mb-6">
 						A delivery fee is charged on each order. The fee is calculated dynamically based on the distance
 						between the restaurant and your delivery address and will be clearly displayed at checkout before you
@@ -183,14 +183,14 @@ export default function TermsPage() {
 						and location.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.2 Delivery Address</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.2 Delivery Address</h3>
 					<p className="text-muted-foreground mb-6">
 						You are responsible for providing a complete, accurate, and accessible delivery address. Pickfoo and
 						our Delivery Partners are not liable for failed or delayed deliveries resulting from incorrect or
 						incomplete address information provided by you.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.3 Undeliverable Orders</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.3 Undeliverable Orders</h3>
 					<p className="text-muted-foreground mb-3">
 						If a Delivery Partner is unable to contact you or locate your address after reasonable attempts, the
 						order may be marked as undeliverable. In such cases, refunds will be handled in accordance with our
@@ -198,7 +198,7 @@ export default function TermsPage() {
 						undeliverable orders caused by Customer error.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.4 Contact-Free Delivery</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.4 Contact-Free Delivery</h3>
 					<p className="text-muted-foreground">
 						Where you select a contact-free or safe drop delivery option, you acknowledge that Pickfoo and the
 						Delivery Partner shall not be liable for any loss or damage to the order once it has been left at the
@@ -207,9 +207,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">6. Payments</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">6. Payments</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">6.1 Accepted Payment Methods</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">6.1 Accepted Payment Methods</h3>
 					<p className="text-muted-foreground mb-3">Pickfoo accepts the following payment methods:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>
@@ -219,7 +219,7 @@ export default function TermsPage() {
 						<li>Pickfoo Wallet credits earned through promotions, referrals, or refunds</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.2 Payment Processing</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.2 Payment Processing</h3>
 					<p className="text-muted-foreground mb-6">
 						All online payments are processed by third-party payment gateway providers. Pickfoo does not store
 						your card or bank account details on its servers. By making a payment, you agree to the terms of the
@@ -227,7 +227,7 @@ export default function TermsPage() {
 						gateway.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.3 Pickfoo Wallet</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.3 Pickfoo Wallet</h3>
 					<p className="text-muted-foreground mb-3">
 						Pickfoo may offer a digital wallet (&quot;Pickfoo Wallet&quot;) to store credits earned through
 						promotions, referrals, cashback, or refunds. The following conditions apply to the Wallet:
@@ -240,14 +240,14 @@ export default function TermsPage() {
 						<li>Credits obtained through fraudulent means will be forfeited without notice</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.4 Pricing &amp; Taxes</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.4 Pricing &amp; Taxes</h3>
 					<p className="text-muted-foreground mb-6">
 						All prices displayed on the Platform are in Indian Rupees (INR) and are inclusive of applicable taxes
 						unless stated otherwise. Pickfoo reserves the right to change prices at any time. The price applicable
 						to your order will be the price displayed at the time of checkout.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.5 Failed Transactions</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.5 Failed Transactions</h3>
 					<p className="text-muted-foreground">
 						If a payment fails after an order is placed, the order will not be confirmed. In rare cases where an
 						amount is debited but the order is not confirmed, the amount will be refunded to the original payment
@@ -256,16 +256,16 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">7. Cancellation &amp; Refund Policy</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">7. Cancellation &amp; Refund Policy</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">7.1 Cancellation by Customer</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">7.1 Cancellation by Customer</h3>
 					<p className="text-muted-foreground mb-6">
 						You may cancel an order before it is accepted and preparation has begun by the Restaurant Partner.
 						Once a Restaurant Partner has accepted and begun preparing your order, cancellation may not be
 						possible. Cancellation eligibility will be indicated in the app at the time of your request.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">7.2 Cancellation by Pickfoo or Restaurant Partner</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">7.2 Cancellation by Pickfoo or Restaurant Partner</h3>
 					<p className="text-muted-foreground mb-3">
 						Pickfoo or a Restaurant Partner may cancel an order in circumstances including:
 					</p>
@@ -280,7 +280,7 @@ export default function TermsPage() {
 						applicable.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">7.3 Refund Policy</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">7.3 Refund Policy</h3>
 					<p className="text-muted-foreground mb-3">
 						Refunds at Pickfoo are handled on a partial basis depending on the nature of the issue. The following
 						guidelines apply:
@@ -298,19 +298,19 @@ export default function TermsPage() {
 						contacting{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
 						. Requests submitted after this period may not be considered. Pickfoo&apos;s decision on refunds is
 						final. For more detail, see our{" "}
-						<Link href="/refund-policy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/refund-policy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Refund Policy
 						</Link>
 						.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">7.4 Refund Processing Time</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">7.4 Refund Processing Time</h3>
 					<p className="text-muted-foreground">
 						Approved refunds will be processed within 5–7 business days to the original payment method, or
 						immediately to your Pickfoo Wallet if you choose that option.
@@ -318,9 +318,9 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">8. Promotional Codes &amp; Loyalty Credits</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">8. Promotional Codes &amp; Loyalty Credits</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">8.1 Promotional Codes</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">8.1 Promotional Codes</h3>
 					<p className="text-muted-foreground mb-3">
 						Pickfoo may issue promotional codes (&quot;Promo Codes&quot;) offering discounts or other benefits.
 						Promo Codes are subject to the following conditions:
@@ -334,7 +334,7 @@ export default function TermsPage() {
 						<li>Any attempt to misuse, duplicate, or fraudulently obtain Promo Codes will result in account suspension</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">8.2 Loyalty Credits &amp; Referral Programme</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">8.2 Loyalty Credits &amp; Referral Programme</h3>
 					<p className="text-muted-foreground">
 						Pickfoo may offer a loyalty or referral programme through which you can earn Wallet credits.
 						Participation in any such programme is subject to its specific terms as communicated in the app.
@@ -345,7 +345,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">9. Restaurant Partner Obligations</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">9. Restaurant Partner Obligations</h2>
 					<p className="text-muted-foreground mb-3">
 						Restaurant Partners who list their services on Pickfoo agree to:
 					</p>
@@ -370,7 +370,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">10. Delivery Partner Obligations</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">10. Delivery Partner Obligations</h2>
 					<p className="text-muted-foreground mb-3">Delivery Partners operating on the Pickfoo Platform agree to:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-3">
 						<li>Maintain a valid driving licence, vehicle registration, and insurance as applicable</li>
@@ -387,7 +387,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">11. Prohibited Conduct</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">11. Prohibited Conduct</h2>
 					<p className="text-muted-foreground mb-3">Users of the Platform must not:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-3">
 						<li>Provide false, misleading, or fraudulent information during registration or ordering</li>
@@ -407,7 +407,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">12. Intellectual Property</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">12. Intellectual Property</h2>
 					<p className="text-muted-foreground mb-3">
 						All content on the Pickfoo Platform, including but not limited to the Pickfoo name and logo, app
 						design, graphics, text, software, and user interface elements, is the exclusive property of Pickfoo
@@ -426,16 +426,16 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">13. Limitation of Liability &amp; Disclaimers</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">13. Limitation of Liability &amp; Disclaimers</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">13.1 Platform &quot;As Is&quot;</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">13.1 Platform &quot;As Is&quot;</h3>
 					<p className="text-muted-foreground mb-6">
 						The Pickfoo Platform is provided on an &quot;as is&quot; and &quot;as available&quot; basis without
 						warranties of any kind, express or implied, including but not limited to merchantability, fitness for a
 						particular purpose, or uninterrupted availability.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">13.2 Limitation of Liability</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">13.2 Limitation of Liability</h3>
 					<p className="text-muted-foreground mb-3">
 						To the maximum extent permitted by applicable law, Pickfoo shall not be liable for:
 					</p>
@@ -452,7 +452,7 @@ export default function TermsPage() {
 						shall not exceed the total amount paid by you for the specific order giving rise to the claim.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">13.3 Indemnification</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">13.3 Indemnification</h3>
 					<p className="text-muted-foreground">
 						You agree to indemnify, defend, and hold harmless Pickfoo, its directors, employees, agents, and
 						partners from and against any claims, liabilities, damages, losses, and expenses (including legal
@@ -462,7 +462,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">14. Grievance Redressal</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">14. Grievance Redressal</h2>
 					<p className="text-muted-foreground mb-3">
 						In accordance with the Information Technology Act, 2000 and the Consumer Protection (E-Commerce)
 						Rules, 2020, Pickfoo has designated a Grievance Officer to address user complaints:
@@ -475,7 +475,7 @@ export default function TermsPage() {
 							Email:{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>
@@ -488,7 +488,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">15. Governing Law &amp; Dispute Resolution</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">15. Governing Law &amp; Dispute Resolution</h2>
 					<p className="text-muted-foreground mb-3">
 						These Terms shall be governed by and construed in accordance with the laws of India. Any dispute,
 						controversy, or claim arising out of or relating to these Terms, the Platform, or any services provided
@@ -501,7 +501,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">16. Termination of Account</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">16. Termination of Account</h2>
 					<p className="text-muted-foreground mb-3">
 						Pickfoo reserves the right to suspend or permanently terminate your account and access to the Platform
 						at any time, with or without notice, for reasons including but not limited to:
@@ -516,12 +516,12 @@ export default function TermsPage() {
 						You may also delete your account at any time through the app settings or by contacting us at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
 						. Upon account deletion, your personal data will be handled in accordance with our{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>
 						.
@@ -529,11 +529,11 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">17. Miscellaneous</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">17. Miscellaneous</h2>
 					<ul className="list-disc pl-6 space-y-3 text-muted-foreground">
 						<li>
 							<strong className="text-foreground">Entire Agreement:</strong> These Terms, together with our{" "}
-							<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+							<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 								Privacy Policy
 							</Link>
 							, constitute the entire agreement between you and Pickfoo regarding your use of the Platform.
@@ -564,7 +564,7 @@ export default function TermsPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">18. Contact Us</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">18. Contact Us</h2>
 					<p className="text-muted-foreground mb-3">
 						For any questions, concerns, or feedback regarding these Terms and Conditions, please reach out to us:
 					</p>
@@ -575,7 +575,7 @@ export default function TermsPage() {
 							Email:{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>
@@ -589,16 +589,16 @@ export default function TermsPage() {
 			</div>
 
 			<p className="mt-12 text-muted-foreground text-sm flex flex-wrap gap-x-4 gap-y-2">
-				<Link href="/" className="text-primary font-medium hover:underline">
+				<Link href="/" className="text-leaf font-medium hover:underline">
 					← Back to home
 				</Link>
-				<Link href="/privacy" className="text-primary font-medium hover:underline">
+				<Link href="/privacy" className="text-leaf font-medium hover:underline">
 					Privacy Policy
 				</Link>
-				<Link href="/cookie-policy" className="text-primary font-medium hover:underline">
+				<Link href="/cookie-policy" className="text-leaf font-medium hover:underline">
 					Cookie Policy
 				</Link>
-				<Link href="/refund-policy" className="text-primary font-medium hover:underline">
+				<Link href="/refund-policy" className="text-leaf font-medium hover:underline">
 					Refund Policy
 				</Link>
 			</p>

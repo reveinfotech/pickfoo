@@ -101,3 +101,142 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
 	);
 	return body?.data ?? null;
 }
+
+// ── Restaurants (customer-api public list) ────────────────────────────────
+
+const CUSTOMER_API_BASE = (
+	process.env.PICKFOO_CUSTOMER_API_URL || "https://api.pickfoo.in/customer/api/v1"
+).replace(/\/$/, "");
+
+export type OpeningHours = {
+	day: number;
+	openTime: string;
+	closeTime: string;
+	isClosed: boolean;
+};
+
+export type Restaurant = {
+	id: string;
+	name: string;
+	description: string;
+	types: string[];
+	isPureVeg: boolean;
+	street: string;
+	locality: string;
+	lat: number | null;
+	lng: number | null;
+	image: string;
+	logo: string;
+	rating: number;
+	numReviews: number;
+	isOpen: boolean;
+	openingHours: OpeningHours[];
+};
+
+type RawRestaurant = {
+	_id: string;
+	name?: string;
+	description?: string;
+	restaurantTypes?: string[];
+	isPureVegetarian?: boolean;
+	address?: {
+		street?: string;
+		city?: string;
+		coordinates?: { lat?: number; lng?: number };
+	};
+	brandLogo?: string;
+	image?: string;
+	status?: string;
+	rating?: number;
+	numReviews?: number;
+	isOpen?: boolean;
+	openingHours?: OpeningHours[];
+};
+
+/** Fixes the odd spelling restaurants type in, so pages read consistently. */
+function cleanLocality(city: string | undefined): string {
+	const c = (city ?? "").trim();
+	if (!c || /^mana?n?thavady$/i.test(c.replace(/\s+/g, ""))) return "Mananthavady";
+	return c.replace(/\b(\d+(?:st|nd|rd|th))\s*mail\b/i, "$1 Mile");
+}
+
+/**
+ * Only GET /restaurants (the list) is used: it returns public fields. Do not
+ * switch to GET /restaurants/:id here, it returns partner-only data.
+ */
+export async function getRestaurants(): Promise<Restaurant[]> {
+	try {
+		const res = await fetch(`${CUSTOMER_API_BASE}/restaurants?limit=100`, {
+			next: { revalidate: 300, tags: ["restaurants"] },
+			signal: AbortSignal.timeout(8000),
+		});
+		if (!res.ok) return [];
+		const body = (await res.json()) as { data?: RawRestaurant[] };
+		return (body.data ?? [])
+			.filter((r) => r.status === "active" && r.name)
+			.map((r) => ({
+				id: r._id,
+				name: r.name!.trim(),
+				description: (r.description ?? "").trim(),
+				types: r.restaurantTypes ?? [],
+				isPureVeg: Boolean(r.isPureVegetarian),
+				street: (r.address?.street ?? "").trim(),
+				locality: cleanLocality(r.address?.city),
+				lat: r.address?.coordinates?.lat ?? null,
+				lng: r.address?.coordinates?.lng ?? null,
+				image: r.image ?? "",
+				logo: r.brandLogo ?? "",
+				rating: Number(r.rating) || 0,
+				numReviews: Number(r.numReviews) || 0,
+				isOpen: Boolean(r.isOpen),
+				openingHours: r.openingHours ?? [],
+			}));
+	} catch {
+		return [];
+	}
+}
+
+export type Category = {
+	id: string;
+	name: string;
+	slug: string;
+	image: string;
+	/** Parent category id; empty for top-level categories. */
+	parentId: string;
+};
+
+type RawCategory = {
+	_id: string;
+	name?: string;
+	slug?: string;
+	image?: string;
+	parent?: string | { _id?: string } | null;
+};
+
+/**
+ * Dish categories from customer-api `GET /categories` (the same list the app
+ * shows). Only public fields are kept; `owner` is dropped on purpose.
+ */
+export async function getCategories(): Promise<Category[]> {
+	try {
+		const res = await fetch(`${CUSTOMER_API_BASE}/categories`, {
+			next: { revalidate: 3600, tags: ["categories"] },
+			signal: AbortSignal.timeout(8000),
+		});
+		if (!res.ok) return [];
+		const body = (await res.json()) as RawCategory[] | { data?: RawCategory[] };
+		const rows = Array.isArray(body) ? body : (body.data ?? []);
+		return rows
+			.filter((c) => c._id && c.name?.trim() && c.slug?.trim())
+			.map((c) => ({
+				id: c._id,
+				name: c.name!.trim(),
+				slug: c.slug!.trim(),
+				image: c.image ?? "",
+				parentId:
+					typeof c.parent === "string" ? c.parent : (c.parent?._id ?? ""),
+			}));
+	} catch {
+		return [];
+	}
+}

@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/faq",
-        destination: "/features",
+        destination: "/features#faq",
         permanent: true,
       },
     ];
@@ -35,30 +35,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "cdn.pickfoo.in",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "api.dicebear.com",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "placehold.co",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
         port: "",
         pathname: "/**",
       },

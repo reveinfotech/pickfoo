@@ -34,7 +34,7 @@ export function AppDownloadButtons({
 	return (
 		<div
 			className={cn(
-				"flex flex-wrap items-center gap-3",
+				"flex flex-wrap items-center gap-2.5 sm:gap-3",
 				className,
 			)}
 		>
@@ -44,16 +44,16 @@ export function AppDownloadButtons({
 				rel="noopener noreferrer"
 				aria-label="Download Pickfoo on the App Store"
 				className={cn(
-					"inline-flex items-center gap-3 rounded-xl bg-black text-white border border-white/10 hover:bg-black/80 transition-colors",
-					compact ? "px-3 py-2" : "px-4 py-3",
+					"inline-flex items-center gap-2 min-[400px]:gap-2.5 rounded-xl bg-black text-white border border-white/10 hover:bg-black/80 transition-colors",
+					compact ? "px-3 py-2" : "px-2.5 py-2 min-[400px]:px-3 min-[400px]:py-2.5 sm:px-4 sm:py-3",
 				)}
 			>
-				<AppleIcon className={compact ? "w-6 h-6" : "w-8 h-8"} />
+				<AppleIcon className={compact ? "w-6 h-6" : "w-6 h-6 min-[400px]:w-7 min-[400px]:h-7 sm:w-8 sm:h-8"} />
 				<span className="text-left leading-tight">
 					<span className="block text-[10px] uppercase tracking-wide opacity-80">
 						Download on the
 					</span>
-					<span className={cn("block font-semibold", compact ? "text-sm" : "text-base")}>
+					<span className={cn("block font-semibold", compact ? "text-sm" : "text-sm min-[400px]:text-[15px] sm:text-base")}>
 						App Store
 					</span>
 				</span>
@@ -64,16 +64,16 @@ export function AppDownloadButtons({
 				rel="noopener noreferrer"
 				aria-label="Get Pickfoo on Google Play"
 				className={cn(
-					"inline-flex items-center gap-3 rounded-xl bg-black text-white border border-white/10 hover:bg-black/80 transition-colors",
-					compact ? "px-3 py-2" : "px-4 py-3",
+					"inline-flex items-center gap-2 min-[400px]:gap-2.5 rounded-xl bg-black text-white border border-white/10 hover:bg-black/80 transition-colors",
+					compact ? "px-3 py-2" : "px-2.5 py-2 min-[400px]:px-3 min-[400px]:py-2.5 sm:px-4 sm:py-3",
 				)}
 			>
-				<PlayIcon className={compact ? "w-6 h-6" : "w-8 h-8"} />
+				<PlayIcon className={compact ? "w-6 h-6" : "w-6 h-6 min-[400px]:w-7 min-[400px]:h-7 sm:w-8 sm:h-8"} />
 				<span className="text-left leading-tight">
 					<span className="block text-[10px] uppercase tracking-wide opacity-80">
 						Get it on
 					</span>
-					<span className={cn("block font-semibold", compact ? "text-sm" : "text-base")}>
+					<span className={cn("block font-semibold", compact ? "text-sm" : "text-sm min-[400px]:text-[15px] sm:text-base")}>
 						Google Play
 					</span>
 				</span>

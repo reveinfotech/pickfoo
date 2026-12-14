@@ -102,13 +102,13 @@ export default async function BlogPostPage({ params }: Props) {
 		: null;
 
 	return (
-		<div className="pt-28 pb-20">
+		<div className="pt-24 md:pt-32 pb-20">
 			<JsonLd data={faqSchema ? [articleSchema, faqSchema] : [articleSchema]} />
 			<div className="container-premium">
 				<div className="max-w-6xl mx-auto">
 					<Link
 						href="/blog"
-						className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary mb-8"
+						className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-leaf mb-8"
 					>
 						<ArrowLeft className="w-4 h-4" />
 						Back to the journal
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: Props) {
 
 					<div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-12 lg:gap-0">
 						<article className="lg:pr-12 lg:border-r lg:border-border">
-							<h1 className="text-3xl md:text-4xl font-bold font-outfit leading-tight text-primary mb-5">
+							<h1 className="text-3xl md:text-4xl font-display font-semibold leading-tight text-leaf mb-5">
 								{post.title}
 							</h1>
 							<div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground mb-8">
@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
 								</div>
 							) : null}
 
-							<div className="prose prose-invert max-w-none prose-headings:font-outfit prose-p:text-foreground/85 prose-li:text-foreground/85 prose-strong:text-current prose-a:text-primary prose-img:rounded-2xl prose-table:my-0 prose-th:bg-secondary/50 prose-th:px-4 prose-th:py-3 prose-td:px-4 prose-td:py-3 prose-td:text-foreground/85">
+							<div className="prose max-w-none prose-headings:text-foreground prose-headings:tracking-tight prose-headings:font-display prose-p:text-foreground/85 prose-li:text-foreground/85 prose-strong:text-current prose-a:text-leaf prose-img:rounded-2xl prose-table:my-0 prose-th:bg-secondary/50 prose-th:px-4 prose-th:py-3 prose-td:px-4 prose-td:py-3 prose-td:text-foreground/85">
 								<ReactMarkdown
 									remarkPlugins={[remarkGfm]}
 									components={{
@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
 								<section className="mt-14" aria-labelledby="faq-heading">
 									<h2
 										id="faq-heading"
-										className="text-2xl md:text-3xl font-bold font-outfit mb-6"
+										className="text-2xl md:text-3xl font-display font-semibold mb-6"
 									>
 										Frequently asked questions
 									</h2>
@@ -168,7 +168,7 @@ export default async function BlogPostPage({ params }: Props) {
 											>
 												<summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
 													{faq.question}
-													<ChevronDown className="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+													<ChevronDown className="w-5 h-5 shrink-0 text-leaf transition-transform group-open:rotate-180" />
 												</summary>
 												<p className="px-5 pb-5 text-foreground/80 leading-relaxed whitespace-pre-line">
 													{faq.answer}
@@ -183,12 +183,12 @@ export default async function BlogPostPage({ params }: Props) {
 						<aside className="lg:pl-10">
 							<div className="lg:sticky lg:top-28">
 								<div className="flex items-center justify-between mb-6">
-									<h2 className="text-2xl font-bold font-outfit text-primary">
+									<h2 className="text-2xl font-display font-semibold text-leaf">
 										Recent blogs
 									</h2>
 									<Link
 										href="/blog"
-										className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary"
+										className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-leaf"
 									>
 										View all
 										<ArrowRight className="w-4 h-4" />
@@ -219,10 +219,10 @@ export default async function BlogPostPage({ params }: Props) {
 														) : null}
 													</div>
 													<div className="flex min-w-0 flex-col justify-center">
-														<p className="font-semibold leading-snug line-clamp-2 group-hover:text-primary">
+														<p className="font-semibold leading-snug line-clamp-2 group-hover:text-leaf">
 															{p.title}
 														</p>
-														<span className="mt-2 inline-flex items-center gap-1 text-sm text-primary">
+														<span className="mt-2 inline-flex items-center gap-1 text-sm text-leaf">
 															Read more
 															<ArrowRight className="w-3.5 h-3.5" />
 														</span>

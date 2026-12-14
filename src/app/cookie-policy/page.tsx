@@ -20,12 +20,12 @@ function Table({
 	rows: string[][];
 }) {
 	return (
-		<div className="overflow-x-auto rounded-lg border border-primary/10 my-4">
+		<div className="overflow-x-auto rounded-lg border border-border my-4">
 			<table className="w-full min-w-[640px] text-sm text-left">
 				<thead className="bg-muted/50">
 					<tr>
 						{headers.map((h) => (
-							<th key={h} className="px-4 py-3 font-semibold font-outfit border-b border-primary/10">
+							<th key={h} className="px-4 py-3 font-semibold font-display border-b border-border">
 								{h}
 							</th>
 						))}
@@ -33,7 +33,7 @@ function Table({
 				</thead>
 				<tbody>
 					{rows.map((row, i) => (
-						<tr key={i} className="border-b border-primary/5 last:border-0">
+						<tr key={i} className="border-b border-border last:border-0">
 							{row.map((cell, j) => (
 								<td key={j} className="px-4 py-3 text-muted-foreground align-top">
 									{cell}
@@ -49,18 +49,18 @@ function Table({
 
 export default function CookiePolicyPage() {
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-3xl">
 			<p className="text-sm text-muted-foreground mb-2">
 				PICKFOO PRIVATE LIMITED — For the Pickfoo App &amp; Website
 			</p>
-			<h1 className="text-4xl md:text-5xl font-bold font-outfit mb-4">Cookie Policy</h1>
+			<h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">Cookie Policy</h1>
 			<p className="text-muted-foreground text-sm mb-10">
 				Effective Date: 1 May 2025 &nbsp;|&nbsp; Last Updated: 5 May 2025
 			</p>
 
 			<div className="space-y-10 text-foreground/90 leading-relaxed">
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">1. Introduction</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">1. Introduction</h2>
 					<p className="text-muted-foreground mb-3">
 						This Cookie Policy explains how Pickfoo Private Limited (&quot;Pickfoo&quot;, &quot;we&quot;,
 						&quot;us&quot;, or &quot;our&quot;) uses cookies, mobile SDKs, and similar tracking technologies on
@@ -73,18 +73,18 @@ export default function CookiePolicyPage() {
 					</p>
 					<p className="text-muted-foreground">
 						This Policy should be read alongside our{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>{" "}
 						and{" "}
-						<Link href="/terms" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/terms" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Terms &amp; Conditions
 						</Link>
 						, which are available on the Pickfoo Platform. If you have any
 						questions, please contact us at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
@@ -93,7 +93,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">2. What Are Cookies?</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">2. What Are Cookies?</h2>
 					<p className="text-muted-foreground mb-4">
 						Cookies are small text files that are placed on your device (computer, smartphone, or tablet)
 						when you visit a website. They are widely used to make websites work efficiently, to remember
@@ -105,7 +105,7 @@ export default function CookiePolicyPage() {
 						cookies contain a unique identifier called a &quot;cookie ID&quot; — an anonymous string of
 						characters that identifies your browser or device.
 					</p>
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.1 Types of Cookies by Duration</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.1 Types of Cookies by Duration</h3>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>
 							<strong className="text-foreground">Session Cookies:</strong> Temporary cookies that exist
@@ -118,7 +118,7 @@ export default function CookiePolicyPage() {
 							preferences across multiple visits.
 						</li>
 					</ul>
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.2 Types of Cookies by Origin</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.2 Types of Cookies by Origin</h3>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground">
 						<li>
 							<strong className="text-foreground">First-Party Cookies:</strong> Set directly by Pickfoo on
@@ -133,7 +133,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">3. Mobile SDKs &amp; App Tracking</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">3. Mobile SDKs &amp; App Tracking</h2>
 					<p className="text-muted-foreground mb-4">
 						Unlike websites, mobile applications do not use cookies in the traditional sense. Instead, the
 						Pickfoo app uses Software Development Kits (SDKs) — code libraries from third-party providers
@@ -163,7 +163,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">4. Cookies We Use on Our Website</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">4. Cookies We Use on Our Website</h2>
 					<p className="text-muted-foreground mb-3">
 						The table below describes the categories of cookies used on the Pickfoo website, their purpose,
 						and whether you can opt out of them:
@@ -210,7 +210,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">5. How We Use Cookie &amp; Tracking Data</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">5. How We Use Cookie &amp; Tracking Data</h2>
 					<p className="text-muted-foreground mb-3">
 						Information collected through cookies and SDKs is used for the following purposes:
 					</p>
@@ -237,9 +237,9 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section id="cookie-settings">
-					<h2 className="text-xl font-bold font-outfit mb-3">6. Your Cookie Choices &amp; Controls</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">6. Your Cookie Choices &amp; Controls</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-6 text-foreground">6.1 Website Cookie Consent Banner</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-6 text-foreground">6.1 Website Cookie Consent Banner</h3>
 					<p className="text-muted-foreground mb-3">When you first visit the Pickfoo website, you will be shown a cookie consent banner. You can:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-3">
 						<li>
@@ -260,7 +260,7 @@ export default function CookiePolicyPage() {
 						in the footer of our website. Your preferences will be saved for future visits.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.2 Browser-Level Controls</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.2 Browser-Level Controls</h3>
 					<p className="text-muted-foreground mb-3">
 						Most web browsers allow you to manage cookies through their settings. You can typically:
 					</p>
@@ -293,7 +293,7 @@ export default function CookiePolicyPage() {
 						functioning correctly, including logging in and placing orders.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.3 Mobile App — Device-Level Controls</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.3 Mobile App — Device-Level Controls</h3>
 					<p className="text-muted-foreground mb-3">
 						You can limit tracking by SDKs in the Pickfoo app through your device&apos;s privacy settings:
 					</p>
@@ -313,7 +313,7 @@ export default function CookiePolicyPage() {
 						place orders.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.4 Opt-Out of Google Analytics</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.4 Opt-Out of Google Analytics</h3>
 					<p className="text-muted-foreground">
 						To opt out of Google Analytics tracking across all websites, you can install the Google Analytics
 						Opt-out Browser Add-on available at:{" "}
@@ -321,7 +321,7 @@ export default function CookiePolicyPage() {
 							href="https://tools.google.com/dlpage/gaoptout"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-primary underline underline-offset-2 hover:no-underline break-all"
+							className="text-leaf underline underline-offset-2 hover:no-underline break-all"
 						>
 							https://tools.google.com/dlpage/gaoptout
 						</a>
@@ -331,7 +331,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">7. Third-Party Cookies &amp; Services</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">7. Third-Party Cookies &amp; Services</h2>
 					<p className="text-muted-foreground mb-3">
 						Some cookies on our website are set by third-party services that appear on our pages. These third
 						parties have their own privacy and cookie policies, which we encourage you to review:
@@ -364,7 +364,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">8. Cookie Data Retention</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">8. Cookie Data Retention</h2>
 					<p className="text-muted-foreground mb-3">
 						The retention period for cookie data depends on the type of cookie:
 					</p>
@@ -393,14 +393,14 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">9. Cookies &amp; Children</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">9. Cookies &amp; Children</h2>
 					<p className="text-muted-foreground">
 						The Pickfoo Platform is not directed at children under the age of 18. We do not knowingly use
 						cookies or tracking technologies to collect personal information from minors. If you believe a
 						minor is using our Platform, please contact us at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>{" "}
@@ -409,7 +409,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">10. Changes to This Cookie Policy</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">10. Changes to This Cookie Policy</h2>
 					<p className="text-muted-foreground mb-3">
 						We may update this Cookie Policy from time to time to reflect changes in the technologies we use,
 						our business practices, or applicable law. When we make material changes, we will:
@@ -429,7 +429,7 @@ export default function CookiePolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">11. Contact Us</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">11. Contact Us</h2>
 					<p className="text-muted-foreground mb-3">
 						If you have any questions, concerns, or requests relating to this Cookie Policy or our use of
 						tracking technologies, please contact us:
@@ -441,7 +441,7 @@ export default function CookiePolicyPage() {
 							Email:{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>
@@ -455,16 +455,16 @@ export default function CookiePolicyPage() {
 			</div>
 
 			<p className="mt-12 text-muted-foreground text-sm flex flex-wrap gap-x-4 gap-y-2">
-				<Link href="/" className="text-primary font-medium hover:underline">
+				<Link href="/" className="text-leaf font-medium hover:underline">
 					← Back to home
 				</Link>
-				<Link href="/privacy" className="text-primary font-medium hover:underline">
+				<Link href="/privacy" className="text-leaf font-medium hover:underline">
 					Privacy Policy
 				</Link>
-				<Link href="/refund-policy" className="text-primary font-medium hover:underline">
+				<Link href="/refund-policy" className="text-leaf font-medium hover:underline">
 					Refund Policy
 				</Link>
-				<Link href="/terms" className="text-primary font-medium hover:underline">
+				<Link href="/terms" className="text-leaf font-medium hover:underline">
 					Terms &amp; Conditions
 				</Link>
 			</p>

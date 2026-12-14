@@ -7,21 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,6 +25,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* Fixed brand colours, independent of light/dark sections */
+  --color-ink: #03222b;
+  --color-ink-2: #0a3a45;
+  --color-lime: #98e32f;
+  --color-lime-soft: #e9f8d2;
+  --color-cream: #f6f1e7;
+  --color-leaf: #3f7d0e;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -45,75 +39,60 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/*
+ * Light base: warm white pages, deep teal ink type, Pickfoo lime as the
+ * accent. .section-dark flips a block to the ink palette (hero, app band,
+ * footer).
+ */
 :root {
   --radius: 0.75rem;
-  --background: #013644;
-  --foreground: #F1F5F9;
-  --card: #013644;
-  --card-foreground: #F1F5F9;
-  --popover: #013644;
-  --popover-foreground: #F1F5F9;
-  --primary: #98E32F;
-  --primary-foreground: #013644;
-  --secondary: #024252;
-  --secondary-foreground: #F1F5F9;
-  --muted: #024252;
-  --muted-foreground: #94A3B8;
-  --accent: #024252;
-  --accent-foreground: #F1F5F9;
-  --destructive: oklch(0.5 0.2 25);
-  --border: #025569;
-  --input: #025569;
-  --ring: #98E32F;
-  --chart-1: #98E32F;
-  --chart-2: oklch(0.65 0.15 145);
-  --chart-3: oklch(0.55 0.15 155);
-  --chart-4: oklch(0.85 0.1 125);
-  --chart-5: oklch(0.8 0.12 135);
-  --sidebar: #013644;
-  --sidebar-foreground: #F1F5F9;
-  --sidebar-primary: #98E32F;
-  --sidebar-primary-foreground: #013644;
-  --sidebar-accent: #024252;
-  --sidebar-accent-foreground: #F1F5F9;
-  --sidebar-border: #025569;
-  --sidebar-ring: #98E32F;
+  --background: #fbf8f3;
+  --foreground: #0b2a31;
+  --card: #ffffff;
+  --card-foreground: #0b2a31;
+  --popover: #ffffff;
+  --popover-foreground: #0b2a31;
+  --primary: #98e32f;
+  --primary-foreground: #03222b;
+  --secondary: #f3eee4;
+  --secondary-foreground: #0b2a31;
+  --muted: #f3eee4;
+  --muted-foreground: #586a6b;
+  --accent: #f3eee4;
+  --accent-foreground: #0b2a31;
+  --destructive: oklch(0.58 0.2 25);
+  --border: rgb(11 42 49 / 0.1);
+  --input: rgb(11 42 49 / 0.18);
+  --ring: #6aa81e;
 }
 
-.light {
-  --background: oklch(0.99 0.01 135);
-  --foreground: oklch(0.2 0.05 135);
-  --card: oklch(0.99 0.01 135);
-  --card-foreground: oklch(0.2 0.05 135);
-  --popover: oklch(0.99 0.01 135);
-  --popover-foreground: oklch(0.2 0.05 135);
-  --primary: #98E32F;
-  --primary-foreground: #013644;
-  --secondary: oklch(0.92 0.06 135);
-  --secondary-foreground: oklch(0.2 0.05 135);
-  --muted: oklch(0.92 0.06 135);
-  --muted-foreground: oklch(0.4 0.05 135);
-  --accent: oklch(0.85 0.1 135);
-  --accent-foreground: oklch(0.2 0.05 135);
-  --destructive: oklch(0.6 0.2 25);
-  --border: oklch(0.85 0.05 135);
-  --input: oklch(0.85 0.05 135);
-  --ring: #98E32F;
-  --chart-1: oklch(0.7 0.15 135);
-  --chart-2: oklch(0.6 0.15 145);
-  --chart-3: oklch(0.5 0.15 155);
-  --chart-4: oklch(0.8 0.1 125);
-  --chart-5: oklch(0.75 0.12 135);
-  --sidebar: oklch(0.98 0.01 135);
-  --sidebar-foreground: oklch(0.2 0.05 135);
-  --sidebar-primary: #98E32F;
-  --sidebar-primary-foreground: #013644;
-  --sidebar-accent: oklch(0.92 0.06 135);
-  --sidebar-accent-foreground: oklch(0.2 0.05 135);
-  --sidebar-border: oklch(0.85 0.05 135);
-  --sidebar-ring: #98E32F;
+.section-dark {
+  --background: #03222b;
+  --foreground: #f6f1e7;
+  --card: #0a3a45;
+  --card-foreground: #f6f1e7;
+  --secondary: #0a3a45;
+  --muted: #0a3a45;
+  --muted-foreground: #a9bcbb;
+  --border: rgb(246 241 231 / 0.12);
+  --input: rgb(246 241 231 / 0.2);
+  --ring: #98e32f;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -122,7 +101,19 @@
   }
 
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    @apply bg-background text-foreground font-sans overflow-x-hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: #98e32f;
+    color: #03222b;
   }
 
   button {
@@ -132,6 +123,63 @@
 
 @layer utilities {
   .container-premium {
-    @apply w-full max-w-350 mx-auto px-6 md:px-12 lg:px-20;
+    @apply w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12;
   }
+
+  /* Standard vertical rhythm for page sections */
+  .section-y {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  /* Small label above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-lime-soft px-3 py-1 text-xs font-semibold text-leaf;
+  }
+  .section-dark .eyebrow {
+    @apply bg-white/10 text-lime;
+  }
+
+  /* Lime marker behind a highlighted word in headings */
+  .mark {
+    font-style: normal;
+    background: linear-gradient(transparent 58%, #98e32f 58%, #98e32f 92%, transparent 92%);
+    padding: 0 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .section-dark .mark {
+    background: none;
+    color: #98e32f;
+    padding: 0;
+  }
+
+  /* Soft, natural shadow under cut-out dishes */
+  .dish-shadow {
+    filter: drop-shadow(0 18px 22px rgb(3 34 43 / 0.22)) drop-shadow(0 4px 6px rgb(3 34 43 / 0.12));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Restaurant filter (/restaurants): cards are server-rendered, chips only
+   flip data-filter on the grid so every card stays in the HTML. */
+[data-filter="open"] [data-item]:not([data-open="true"]),
+[data-filter="restaurant"] [data-item]:not([data-types~="restaurant"]),
+[data-filter="cafe"] [data-item]:not([data-types~="cafe"]),
+[data-filter="coolbar"] [data-item]:not([data-types~="coolbar"]),
+[data-filter="bakery"] [data-item]:not([data-types~="bakery"]),
+[data-filter="veg"] [data-item]:not([data-types~="veg"]) {
+  display: none;
 }

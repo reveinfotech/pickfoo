@@ -20,12 +20,12 @@ function Table({
 	rows: string[][];
 }) {
 	return (
-		<div className="overflow-x-auto rounded-lg border border-primary/10 my-4">
+		<div className="overflow-x-auto rounded-lg border border-border my-4">
 			<table className="w-full min-w-[720px] text-sm text-left">
 				<thead className="bg-muted/50">
 					<tr>
 						{headers.map((h) => (
-							<th key={h} className="px-4 py-3 font-semibold font-outfit border-b border-primary/10">
+							<th key={h} className="px-4 py-3 font-semibold font-display border-b border-border">
 								{h}
 							</th>
 						))}
@@ -33,7 +33,7 @@ function Table({
 				</thead>
 				<tbody>
 					{rows.map((row, i) => (
-						<tr key={i} className="border-b border-primary/5 last:border-0">
+						<tr key={i} className="border-b border-border last:border-0">
 							{row.map((cell, j) => (
 								<td key={j} className="px-4 py-3 text-muted-foreground align-top">
 									{cell}
@@ -49,18 +49,18 @@ function Table({
 
 export default function RefundPolicyPage() {
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-3xl">
 			<p className="text-sm text-muted-foreground mb-2">
 				PICKFOO PRIVATE LIMITED — For the Pickfoo App &amp; Website
 			</p>
-			<h1 className="text-4xl md:text-5xl font-bold font-outfit mb-4">Refund Policy</h1>
+			<h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">Refund Policy</h1>
 			<p className="text-muted-foreground text-sm mb-10">
 				Effective Date: 1 May 2025 &nbsp;|&nbsp; Last Updated: 5 May 2025
 			</p>
 
 			<div className="space-y-10 text-foreground/90 leading-relaxed">
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">1. Overview</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">1. Overview</h2>
 					<p className="text-muted-foreground mb-3">
 						At Pickfoo, we are committed to ensuring a satisfying food delivery experience for every
 						customer. We understand that issues can occasionally arise — from missing items to delivery
@@ -75,11 +75,11 @@ export default function RefundPolicyPage() {
 					</p>
 					<p className="text-muted-foreground">
 						This Refund Policy should be read together with our{" "}
-						<Link href="/terms" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/terms" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Terms &amp; Conditions
 						</Link>{" "}
 						and{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>
 						, which are available on the Pickfoo Platform.
@@ -87,7 +87,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">2. General Principles</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">2. General Principles</h2>
 					<p className="text-muted-foreground mb-3">Our refund decisions are guided by the following principles:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground">
 						<li>
@@ -108,7 +108,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">3. Refund Eligibility — Scenario Guide</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">3. Refund Eligibility — Scenario Guide</h2>
 					<p className="text-muted-foreground mb-3">
 						The table below summarises the most common scenarios and whether a refund may be applicable. All
 						decisions remain subject to review and verification by our team.
@@ -142,10 +142,10 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">4. How to Raise a Refund Request</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">4. How to Raise a Refund Request</h2>
 					<p className="text-muted-foreground mb-4">To request a refund, please follow these steps:</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">Step 1 — Contact Us</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">Step 1 — Contact Us</h3>
 					<p className="text-muted-foreground mb-3">
 						Reach out to our customer support team through any of the following channels:
 					</p>
@@ -158,7 +158,7 @@ export default function RefundPolicyPage() {
 							<strong className="text-foreground">Email:</strong> Send your request to{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>{" "}
@@ -166,7 +166,7 @@ export default function RefundPolicyPage() {
 						</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">Step 2 — Describe the Issue Clearly</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">Step 2 — Describe the Issue Clearly</h3>
 					<p className="text-muted-foreground mb-3">Provide the following details in your request:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>Your registered mobile number or email address</li>
@@ -175,13 +175,13 @@ export default function RefundPolicyPage() {
 						<li>Supporting evidence where applicable (see Section 5)</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">Step 3 — Review by Our Team</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">Step 3 — Review by Our Team</h3>
 					<p className="text-muted-foreground mb-6">
 						Our customer support team will review your request, verify the details against order records, and
 						may contact you for additional information if required.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">Step 4 — Resolution</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">Step 4 — Resolution</h3>
 					<p className="text-muted-foreground">
 						Once a decision is made, we will notify you via the app or email. If your refund is approved, it
 						will be processed as described in Section 6.
@@ -189,12 +189,12 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">5. Evidence &amp; Proof Requirements</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">5. Evidence &amp; Proof Requirements</h2>
 					<p className="text-muted-foreground mb-4">
 						The type of proof required depends on the nature of the issue:
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.1 Photo or Video Evidence Required</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.1 Photo or Video Evidence Required</h3>
 					<p className="text-muted-foreground mb-3">
 						For the following issues, we request photographic or video evidence to help us investigate fairly:
 					</p>
@@ -208,7 +208,7 @@ export default function RefundPolicyPage() {
 						complaint may not be accepted.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.2 Description Sufficient</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.2 Description Sufficient</h3>
 					<p className="text-muted-foreground mb-3">
 						For the following issues, a clear written description of the problem is generally sufficient:
 					</p>
@@ -219,7 +219,7 @@ export default function RefundPolicyPage() {
 						<li>Restaurant or Pickfoo-initiated cancellation</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.3 No Evidence Required</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.3 No Evidence Required</h3>
 					<p className="text-muted-foreground mb-3">
 						For system-confirmed issues such as a failed delivery confirmed by our tracking system or a
 						restaurant-side cancellation reflected in our records, no additional evidence will be required from
@@ -232,9 +232,9 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">6. Refund Method &amp; Processing Time</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">6. Refund Method &amp; Processing Time</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.1 Refund Methods</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.1 Refund Methods</h3>
 					<p className="text-muted-foreground mb-3">
 						Upon approval, customers may choose how they wish to receive their refund:
 					</p>
@@ -249,7 +249,7 @@ export default function RefundPolicyPage() {
 						</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">6.2 Processing Time</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">6.2 Processing Time</h3>
 					<Table
 						headers={["Refund Method", "Processing Time"]}
 						rows={[
@@ -269,7 +269,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">7. Non-Refundable Situations</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">7. Non-Refundable Situations</h2>
 					<p className="text-muted-foreground mb-3">Refunds will not be issued in the following circumstances:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground">
 						<li>Customer placed the order by mistake and preparation has already begun</li>
@@ -290,7 +290,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">8. Partial Refunds</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">8. Partial Refunds</h2>
 					<p className="text-muted-foreground mb-3">
 						In many situations, a partial refund may be more appropriate than a full refund. Partial refunds
 						are typically applied when:
@@ -309,7 +309,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">9. Refunds as Pickfoo Wallet Credits</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">9. Refunds as Pickfoo Wallet Credits</h2>
 					<p className="text-muted-foreground mb-3">
 						In some cases, Pickfoo may offer Wallet credits as a goodwill gesture or compensation even where a
 						full cash refund may not be applicable. The following terms apply to refund credits:
@@ -323,7 +323,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">10. Repeated or Fraudulent Refund Claims</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">10. Repeated or Fraudulent Refund Claims</h2>
 					<p className="text-muted-foreground mb-3">
 						Pickfoo takes refund integrity seriously. We monitor refund patterns across accounts to ensure fair
 						usage of our refund process. The following actions may be taken if misuse is detected:
@@ -338,7 +338,7 @@ export default function RefundPolicyPage() {
 						If you believe your account has been flagged incorrectly, please contact our Grievance Officer at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>{" "}
@@ -347,7 +347,7 @@ export default function RefundPolicyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">11. Contact &amp; Escalation</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">11. Contact &amp; Escalation</h2>
 					<p className="text-muted-foreground mb-3">
 						If you are not satisfied with the resolution provided by our customer support team, you may
 						escalate your concern to our Grievance Officer:
@@ -359,7 +359,7 @@ export default function RefundPolicyPage() {
 							Email:{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>
@@ -376,16 +376,16 @@ export default function RefundPolicyPage() {
 			</div>
 
 			<p className="mt-12 text-muted-foreground text-sm flex flex-wrap gap-x-4 gap-y-2">
-				<Link href="/" className="text-primary font-medium hover:underline">
+				<Link href="/" className="text-leaf font-medium hover:underline">
 					← Back to home
 				</Link>
-				<Link href="/privacy" className="text-primary font-medium hover:underline">
+				<Link href="/privacy" className="text-leaf font-medium hover:underline">
 					Privacy Policy
 				</Link>
-				<Link href="/cookie-policy" className="text-primary font-medium hover:underline">
+				<Link href="/cookie-policy" className="text-leaf font-medium hover:underline">
 					Cookie Policy
 				</Link>
-				<Link href="/terms" className="text-primary font-medium hover:underline">
+				<Link href="/terms" className="text-leaf font-medium hover:underline">
 					Terms &amp; Conditions
 				</Link>
 			</p>

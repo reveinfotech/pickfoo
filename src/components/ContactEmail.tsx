@@ -37,7 +37,7 @@ export function ContactEmail({
 		<a
 			href={href}
 			className={cn(
-				"text-muted-foreground hover:text-primary transition-colors",
+				"text-muted-foreground hover:text-leaf transition-colors",
 				className,
 			)}
 			onClick={(e) => {

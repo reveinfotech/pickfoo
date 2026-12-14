@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-3xl">
 			<p className="text-sm text-muted-foreground mb-2">
 				PICKFOO PRIVATE LIMITED — For the Pickfoo App &amp; Website
 			</p>
-			<h1 className="text-4xl md:text-5xl font-bold font-outfit mb-4">Privacy Policy</h1>
+			<h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">Privacy Policy</h1>
 			<p className="text-muted-foreground text-sm mb-10">
 				Effective Date: 1 May 2025 &nbsp;|&nbsp; Last Updated: 5 May 2025
 			</p>
 
 			<div className="space-y-10 text-foreground/90 leading-relaxed">
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">1. Introduction</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">1. Introduction</h2>
 					<p className="text-muted-foreground mb-3">
 						Welcome to Pickfoo, a food delivery platform operated by Pickfoo Private Limited
 						(&quot;Pickfoo&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), a company incorporated in India with its
@@ -40,11 +40,11 @@ export default function PrivacyPage() {
 					<p className="text-muted-foreground mb-3">
 						This Policy applies to all users of our Platform including customers placing orders, restaurant
 						partners, and delivery personnel operating within India. It should be read together with our{" "}
-						<Link href="/terms" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/terms" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Terms &amp; Conditions
 						</Link>{" "}
 						and{" "}
-						<Link href="/cookie-policy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/cookie-policy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Cookie Policy
 						</Link>
 						.
@@ -52,9 +52,9 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">2. Information We Collect</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">2. Information We Collect</h2>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 mt-4 text-foreground">2.1 Information You Provide Directly</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 mt-4 text-foreground">2.1 Information You Provide Directly</h3>
 					<p className="text-muted-foreground mb-3">
 						When you register, place an order, or communicate with us, we may collect:
 					</p>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
 						<li>Communications with our customer support team</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.2 Information Collected Automatically</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.2 Information Collected Automatically</h3>
 					<p className="text-muted-foreground mb-3">When you use our Platform, we automatically collect:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>Device information (device model, operating system, unique device identifiers)</li>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
 						<li>Cookies and similar tracking technologies on our website (see Section 9)</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">2.3 Information from Third Parties</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">2.3 Information from Third Parties</h3>
 					<p className="text-muted-foreground mb-3">We may receive information about you from:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground">
 						<li>Payment processors confirming transaction status</li>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">3. How We Use Your Information</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">3. How We Use Your Information</h2>
 					<p className="text-muted-foreground mb-3">We use your personal data for the following purposes:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground">
 						<li>To create and manage your Pickfoo account</li>
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
 						<li>To comply with legal obligations under applicable Indian law</li>
 						<li>
 							To resolve disputes and enforce our{" "}
-							<Link href="/terms" className="text-primary underline underline-offset-2 hover:no-underline">
+							<Link href="/terms" className="text-leaf underline underline-offset-2 hover:no-underline">
 								Terms &amp; Conditions
 							</Link>
 						</li>
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">4. Legal Basis for Processing</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">4. Legal Basis for Processing</h2>
 					<p className="text-muted-foreground mb-3">
 						Under applicable Indian data protection law (including the Information Technology Act, 2000 and the
 						Digital Personal Data Protection Act, 2023, to the extent notified), we process your personal data on
@@ -160,10 +160,10 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">5. Sharing of Your Information</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">5. Sharing of Your Information</h2>
 					<p className="text-muted-foreground mb-4">We do not sell your personal data. We may share your information with:</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.1 Service Providers &amp; Partners</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.1 Service Providers &amp; Partners</h3>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
 						<li>
 							<strong className="text-foreground">Restaurant partners:</strong> Name, phone number, and order details
@@ -191,14 +191,14 @@ export default function PrivacyPage() {
 						</li>
 					</ul>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.2 Legal &amp; Regulatory Disclosures</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.2 Legal &amp; Regulatory Disclosures</h3>
 					<p className="text-muted-foreground mb-6">
 						We may disclose your information to government authorities, law enforcement, or courts where required
 						to comply with applicable law, respond to legal process, or protect the rights and safety of Pickfoo,
 						its users, or the public.
 					</p>
 
-					<h3 className="text-lg font-semibold font-outfit mb-2 text-foreground">5.3 Business Transfers</h3>
+					<h3 className="text-lg font-semibold font-display mb-2 text-foreground">5.3 Business Transfers</h3>
 					<p className="text-muted-foreground">
 						In the event of a merger, acquisition, restructuring, or sale of assets, your personal data may be
 						transferred to the successor entity, subject to the same privacy protections.
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">6. Location Data</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">6. Location Data</h2>
 					<p className="text-muted-foreground mb-3">Our Platform uses your device&apos;s location services to:</p>
 					<ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-3">
 						<li>Show you nearby restaurants and delivery availability</li>
@@ -228,7 +228,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">7. Data Retention</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">7. Data Retention</h2>
 					<p className="text-muted-foreground mb-3">
 						We retain your personal data only for as long as necessary to fulfil the purposes set out in this
 						Policy, or as required by applicable law. Specifically:
@@ -256,7 +256,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">8. Data Security</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">8. Data Security</h2>
 					<p className="text-muted-foreground mb-3">
 						We implement industry-standard technical and organisational measures to protect your personal data,
 						including:
@@ -273,7 +273,7 @@ export default function PrivacyPage() {
 						secure. If you become aware of any security breach, please contact us immediately at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
@@ -282,7 +282,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">9. Cookies &amp; Tracking Technologies</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">9. Cookies &amp; Tracking Technologies</h2>
 					<p className="text-muted-foreground mb-3">
 						Our website uses cookies and similar technologies to enhance your browsing experience. We use:
 					</p>
@@ -304,7 +304,7 @@ export default function PrivacyPage() {
 						You can manage or disable cookies through your browser settings. Disabling certain cookies may affect
 						the functionality of our website. Our mobile application uses Firebase SDKs for analytics and crash
 						reporting, which may collect device identifiers. For more detail, see our{" "}
-						<Link href="/cookie-policy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/cookie-policy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Cookie Policy
 						</Link>
 						.
@@ -312,7 +312,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">10. Your Rights</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">10. Your Rights</h2>
 					<p className="text-muted-foreground mb-3">
 						As a user, you have the following rights with respect to your personal data:
 					</p>
@@ -348,7 +348,7 @@ export default function PrivacyPage() {
 						To exercise any of these rights, please contact our Data Protection Officer at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
@@ -357,7 +357,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">11. Children&apos;s Privacy</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">11. Children&apos;s Privacy</h2>
 					<p className="text-muted-foreground">
 						Our Platform is not directed to individuals under the age of 18. We do not knowingly collect personal
 						data from minors. If we become aware that a minor has provided us with personal information, we will
@@ -365,7 +365,7 @@ export default function PrivacyPage() {
 						please contact us at{" "}
 						<a
 							href="mailto:contact@pickfoo.in"
-							className="text-primary underline underline-offset-2 hover:no-underline"
+							className="text-leaf underline underline-offset-2 hover:no-underline"
 						>
 							contact@pickfoo.in
 						</a>
@@ -374,7 +374,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">12. Third-Party Links &amp; Services</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">12. Third-Party Links &amp; Services</h2>
 					<p className="text-muted-foreground">
 						Our Platform may contain links to third-party websites or services. This Privacy Policy does not apply
 						to those external services. We encourage you to review the privacy policies of any third-party services
@@ -384,7 +384,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">13. Changes to This Privacy Policy</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">13. Changes to This Privacy Policy</h2>
 					<p className="text-muted-foreground mb-3">
 						We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or
 						applicable law. When we make material changes, we will:
@@ -400,7 +400,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">14. Contact Us</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">14. Contact Us</h2>
 					<p className="text-muted-foreground mb-3">
 						If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices,
 						please contact our Data Protection Officer:
@@ -412,7 +412,7 @@ export default function PrivacyPage() {
 							Email:{" "}
 							<a
 								href="mailto:contact@pickfoo.in"
-								className="text-primary underline underline-offset-2 hover:no-underline"
+								className="text-leaf underline underline-offset-2 hover:no-underline"
 							>
 								contact@pickfoo.in
 							</a>
@@ -424,7 +424,7 @@ export default function PrivacyPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3">15. App store listings</h2>
+					<h2 className="text-xl font-display font-semibold mb-3">15. App store listings</h2>
 					<p className="text-muted-foreground">
 						For Google Play and other app stores, provide the public URL of this Privacy Policy on your production
 						domain (for example,{" "}
@@ -438,19 +438,19 @@ export default function PrivacyPage() {
 			</div>
 
 			<p className="mt-12 text-muted-foreground text-sm flex flex-wrap gap-x-4 gap-y-2">
-				<Link href="/" className="text-primary font-medium hover:underline">
+				<Link href="/" className="text-leaf font-medium hover:underline">
 					← Back to home
 				</Link>
-				<Link href="/cookie-policy" className="text-primary font-medium hover:underline">
+				<Link href="/cookie-policy" className="text-leaf font-medium hover:underline">
 					Cookie Policy
 				</Link>
-				<Link href="/refund-policy" className="text-primary font-medium hover:underline">
+				<Link href="/refund-policy" className="text-leaf font-medium hover:underline">
 					Refund Policy
 				</Link>
-				<Link href="/terms" className="text-primary font-medium hover:underline">
+				<Link href="/terms" className="text-leaf font-medium hover:underline">
 					Terms &amp; Conditions
 				</Link>
-				<Link href="/delete-account" className="text-primary font-medium hover:underline">
+				<Link href="/delete-account" className="text-leaf font-medium hover:underline">
 					Delete account
 				</Link>
 			</p>

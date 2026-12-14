@@ -21,15 +21,15 @@ export function FaqAccordion({
 	const Heading = headingLevel;
 
 	return (
-		<div className="divide-y divide-primary/10 border-y border-primary/10">
+		<div className="space-y-2">
 			{faqs.map((faq, index) => {
 				const isOpen = openIndex === index;
 				const panelId = `${baseId}-panel-${index}`;
 				const buttonId = `${baseId}-button-${index}`;
 
 				return (
-					<div key={faq.question}>
-						<Heading className="m-0 text-lg md:text-xl">
+					<div key={faq.question} className="rounded-2xl border border-border bg-card px-5">
+						<Heading className="m-0 text-base md:text-lg">
 							<button
 								id={buttonId}
 								type="button"
@@ -37,14 +37,14 @@ export function FaqAccordion({
 								aria-controls={panelId}
 								onClick={() => setOpenIndex(isOpen ? null : index)}
 								className={cn(
-									"flex w-full items-center justify-between gap-4 py-7 text-left font-bold font-outfit transition-colors duration-300 ease-out",
-									isOpen ? "text-primary" : "hover:text-primary",
+									"flex w-full items-center justify-between gap-6 py-4 text-left font-semibold transition-colors duration-300 ease-out",
+									isOpen ? "text-leaf" : "hover:text-leaf",
 								)}
 							>
 								<span>{faq.question}</span>
 								<ChevronDown
 									className={cn(
-										"h-5 w-5 shrink-0 text-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+										"h-5 w-5 shrink-0 text-leaf transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
 										isOpen && "rotate-180",
 									)}
 								/>
@@ -66,7 +66,7 @@ export function FaqAccordion({
 							<div className="overflow-hidden">
 								<p
 									className={cn(
-										"pb-7 text-muted-foreground leading-relaxed transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+										"pb-5 pr-8 text-muted-foreground leading-relaxed transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
 										isOpen ? "translate-y-0" : "-translate-y-1",
 									)}
 								>

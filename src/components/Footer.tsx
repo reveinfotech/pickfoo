@@ -2,220 +2,140 @@ import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AppDownloadButtons } from "@/components/AppDownloadButtons";
-import { SOCIAL_PROFILES } from "@/lib/seo";
+import { ADDRESS, CONTACT_EMAIL, LEGAL_NAME, SOCIAL_PROFILES } from "@/lib/seo";
 
 const socialLinks = [
 	{ href: SOCIAL_PROFILES.instagram, Icon: Instagram, label: "Instagram" },
 	{ href: SOCIAL_PROFILES.facebook, Icon: Facebook, label: "Facebook" },
 	{ href: SOCIAL_PROFILES.linkedin, Icon: Linkedin, label: "LinkedIn" },
 	{ href: SOCIAL_PROFILES.youtube, Icon: Youtube, label: "YouTube" },
+].filter((s) => Boolean(s.href));
+
+type FooterLink = { name: string; href: string; external?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+	{
+		title: "Order",
+		links: [
+			{ name: "All restaurants", href: "/restaurants" },
+			{ name: "Food delivery in Mananthavady", href: "/mananthavady" },
+			{ name: "Food delivery in Wayanad", href: "/wayanad" },
+			{ name: "Download the app", href: "/app" },
+		],
+	},
+	{
+		title: "Company",
+		links: [
+			{ name: "About us", href: "/about" },
+			{ name: "How it works", href: "/features" },
+			{ name: "Journal", href: "/blog" },
+			{ name: "Contact", href: "/contact" },
+		],
+	},
+	{
+		title: "Partners",
+		links: [
+			{ name: "Restaurant partner", href: "/join#restaurants" },
+			{ name: "Delivery partner", href: "/join#riders" },
+			{ name: "Restaurant portal", href: "https://restaurant.pickfoo.in/", external: true },
+		],
+	},
+	{
+		title: "Help",
+		links: [
+			{ name: "Help & support", href: "/support" },
+			{ name: "Refund policy", href: "/refund-policy" },
+			{ name: "Privacy policy", href: "/privacy" },
+			{ name: "Terms & conditions", href: "/terms" },
+			{ name: "Cookie policy", href: "/cookie-policy" },
+			{ name: "Delete account", href: "/delete-account" },
+		],
+	},
 ];
 
 export function Footer() {
 	return (
-		<footer className="bg-secondary/50 pt-20 pb-10 border-t border-primary/10">
+		<footer className="section-dark mt-8 rounded-t-[2rem] pt-16 pb-28 lg:pb-10">
 			<div className="container-premium">
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-					<div className="space-y-6">
-						<Link href="/" className="flex items-center">
+				<div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
+					<div className="col-span-2 space-y-6 md:col-span-4 lg:col-span-1 lg:pr-8">
+						<Link href="/" className="inline-block" aria-label="Pickfoo home">
 							<Image
 								src="/logo.png"
-								alt="Pickfoo Mananthavady"
+								alt="Pickfoo"
 								width={160}
-								height={45}
-								className="h-12 w-auto object-contain"
+								height={34}
+								className="h-8 w-auto object-contain"
 							/>
 						</Link>
-						<p className="text-muted-foreground leading-relaxed">
-						Online food delivery for Wayanad. One app, every restaurant, no more calling around.
+						<p className="max-w-xs leading-relaxed text-muted-foreground">
+							Food delivery from Mananthavady&apos;s favourite restaurants, made
+							in Wayanad.
 						</p>
 						<AppDownloadButtons size="compact" />
-						<div className="flex space-x-4">
-							{socialLinks.map(({ href, Icon, label }) => {
-								const isLive = Boolean(href);
-								return (
+						{socialLinks.length ? (
+							<div className="flex gap-2">
+								{socialLinks.map(({ href, Icon, label }) => (
 									<a
 										key={label}
-										href={isLive ? href : "#"}
-										{...(isLive
-											? { target: "_blank", rel: "noopener noreferrer" }
-											: undefined)}
-										aria-label={label}
-										className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+										href={href}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label={`Pickfoo on ${label}`}
+										className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/70 transition-colors hover:border-lime hover:text-lime"
 									>
-										<Icon className="w-5 h-5" />
+										<Icon className="h-4 w-4" />
 									</a>
-								);
-							})}
+								))}
+							</div>
+						) : null}
+					</div>
+
+					{columns.map((col) => (
+						<div key={col.title}>
+							<h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground/50">
+								{col.title}
+							</h2>
+							<ul className="space-y-3 text-sm">
+								{col.links.map((link) => (
+									<li key={link.name}>
+										{link.external ? (
+											<a
+												href={link.href}
+												target="_blank"
+												rel="noopener noreferrer"
+												className="text-foreground/75 transition-colors hover:text-lime"
+											>
+												{link.name}
+											</a>
+										) : (
+											<Link
+												href={link.href}
+												className="text-foreground/75 transition-colors hover:text-lime"
+											>
+												{link.name}
+											</Link>
+										)}
+									</li>
+								))}
+							</ul>
 						</div>
-					</div>
-
-					<div>
-						<h4 className="text-lg font-bold font-outfit mb-6">Quick Links</h4>
-						<ul className="space-y-4">
-							<li>
-								<Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-									Home
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/mananthavady"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Mananthavady
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/wayanad"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Wayanad
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/features"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Features
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/about"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									About Us
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/blog"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Blog
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/contact"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Contact Us
-								</Link>
-							</li>
-						</ul>
-					</div>
-
-					<div>
-						<h4 className="text-lg font-bold font-outfit mb-6">For Partners</h4>
-						<ul className="space-y-4">
-							<li>
-								<Link
-									href="/join"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Restaurant Partner
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/join"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Delivery Partner
-								</Link>
-							</li>
-							<li>
-								<a
-									href="https://restaurant.pickfoo.in/"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Restaurant Portal
-								</a>
-							</li>
-						</ul>
-					</div>
-
-					<div>
-						<h4 className="text-lg font-bold font-outfit mb-6">Support</h4>
-						<ul className="space-y-4">
-							<li>
-								<Link
-									href="/support"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Help &amp; Support
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/privacy"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Privacy Policy
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/cookie-policy"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Cookie Policy
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/cookie-policy#cookie-settings"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Cookie Settings
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/refund-policy"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Refund Policy
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/terms"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Terms &amp; Conditions
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/delete-account"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Delete account
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/contact"
-									className="text-muted-foreground hover:text-primary transition-colors"
-								>
-									Contact Us
-								</Link>
-							</li>
-						</ul>
-					</div>
+					))}
 				</div>
 
-				<div className="border-t border-primary/10 pt-8 text-center text-muted-foreground text-sm">
+				<div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+					<address className="not-italic">
+						{LEGAL_NAME} · {ADDRESS.addressLocality}, Wayanad, {ADDRESS.addressRegion}{" "}
+						{ADDRESS.postalCode} ·{" "}
+						<a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-lime">
+							{CONTACT_EMAIL}
+						</a>
+					</address>
 					<p>
-						© {new Date().getFullYear()} Pickfoo Private Limited. All rights reserved. Made for
-						Mananthavady, Wayanad.
+						© {new Date().getFullYear()} {LEGAL_NAME}.{" "}
+						<Link href="/cookie-policy#cookie-settings" className="hover:text-lime">
+							Cookie settings
+						</Link>
 					</p>
 				</div>
 			</div>

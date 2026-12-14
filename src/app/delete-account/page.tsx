@@ -17,24 +17,24 @@ const deleteMailto = `mailto:${deleteEmail}?subject=${encodeURIComponent("Pickfo
 
 export default function DeleteAccountPage() {
 	return (
-		<div className="container-premium pt-28 pb-20 max-w-3xl">
+		<div className="container-premium pt-24 md:pt-32 pb-20 max-w-3xl">
 			<p className="text-sm text-muted-foreground mb-2">
 				PICKFOO PRIVATE LIMITED — Pickfoo food delivery app
 			</p>
-			<h1 className="text-4xl md:text-5xl font-bold font-outfit mb-4">Delete your account</h1>
+			<h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">Delete your account</h1>
 			<p className="text-muted-foreground text-sm mb-10">
 				This page explains how to request deletion of your <strong className="text-foreground">Pickfoo</strong>{" "}
 				customer account and associated data. It is published for users of the Pickfoo mobile app listed on Google
 				Play under developer / app name <strong className="text-foreground">Pickfoo</strong>.
 			</p>
 
-			<div className="rounded-xl border border-primary/15 bg-muted/30 p-6 mb-10">
-				<h2 className="text-lg font-bold font-outfit mb-4 text-foreground">Request account deletion — steps</h2>
+			<div className="rounded-xl border border-border bg-card p-6 mb-10">
+				<h2 className="text-lg font-display font-semibold mb-4 text-foreground">Request account deletion — steps</h2>
 				<ol className="list-decimal pl-5 space-y-4 text-muted-foreground leading-relaxed">
 					<li>
 						<strong className="text-foreground">Send us a request by email.</strong> From the email address linked
 						to your Pickfoo account (or clearly state the phone number you use to log in), write to{" "}
-						<a href={deleteMailto} className="text-primary font-semibold underline underline-offset-2 hover:no-underline">
+						<a href={deleteMailto} className="text-leaf font-semibold underline underline-offset-2 hover:no-underline">
 							{deleteEmail}
 						</a>{" "}
 						with the subject line:{" "}
@@ -54,7 +54,7 @@ export default function DeleteAccountPage() {
 						we will delete or anonymise your account and associated personal data where we are not required to
 						retain it by law (for example, certain order or tax records may be kept for the period required under
 						applicable Indian law, in line with our{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>
 						).
@@ -68,7 +68,7 @@ export default function DeleteAccountPage() {
 
 			<div className="space-y-8 text-foreground/90 leading-relaxed text-muted-foreground">
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3 text-foreground">What is deleted</h2>
+					<h2 className="text-xl font-display font-semibold mb-3 text-foreground">What is deleted</h2>
 					<p className="mb-3">
 						When your request is approved, we delete or anonymise personal data tied to your customer account where
 						permitted — such as profile details, saved addresses, preferences, and app account credentials — except
@@ -76,7 +76,7 @@ export default function DeleteAccountPage() {
 					</p>
 					<p>
 						Wallet balance and promotional credits may be forfeited on deletion as described in our{" "}
-						<Link href="/terms" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/terms" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Terms &amp; Conditions
 						</Link>
 						.
@@ -84,11 +84,11 @@ export default function DeleteAccountPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3 text-foreground">Restaurant &amp; delivery partners</h2>
+					<h2 className="text-xl font-display font-semibold mb-3 text-foreground">Restaurant &amp; delivery partners</h2>
 					<p>
 						This page applies to <strong className="text-foreground">Pickfoo customer accounts</strong>. If you are a
 						restaurant or delivery partner, contact your Pickfoo partner support channel or{" "}
-						<a href={deleteMailto} className="text-primary underline underline-offset-2 hover:no-underline">
+						<a href={deleteMailto} className="text-leaf underline underline-offset-2 hover:no-underline">
 							{deleteEmail}
 						</a>{" "}
 						and state that you are a partner requesting account closure.
@@ -96,14 +96,14 @@ export default function DeleteAccountPage() {
 				</section>
 
 				<section>
-					<h2 className="text-xl font-bold font-outfit mb-3 text-foreground">Questions</h2>
+					<h2 className="text-xl font-display font-semibold mb-3 text-foreground">Questions</h2>
 					<p>
 						For privacy rights or data questions, see our{" "}
-						<Link href="/privacy" className="text-primary underline underline-offset-2 hover:no-underline">
+						<Link href="/privacy" className="text-leaf underline underline-offset-2 hover:no-underline">
 							Privacy Policy
 						</Link>{" "}
 						or email{" "}
-						<a href={deleteMailto} className="text-primary underline underline-offset-2 hover:no-underline">
+						<a href={deleteMailto} className="text-leaf underline underline-offset-2 hover:no-underline">
 							{deleteEmail}
 						</a>
 						.
@@ -112,10 +112,10 @@ export default function DeleteAccountPage() {
 			</div>
 
 			<p className="mt-12 text-muted-foreground text-sm flex flex-wrap gap-x-4 gap-y-2">
-				<Link href="/" className="text-primary font-medium hover:underline">
+				<Link href="/" className="text-leaf font-medium hover:underline">
 					← Back to home
 				</Link>
-				<Link href="/privacy" className="text-primary font-medium hover:underline">
+				<Link href="/privacy" className="text-leaf font-medium hover:underline">
 					Privacy Policy
 				</Link>
 			</p>

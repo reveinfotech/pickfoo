@@ -13,6 +13,7 @@ import {
 import { ContactEmail } from "@/components/ContactEmail";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import {
 	ADDRESS,
 	CONTACT_EMAIL,
@@ -55,7 +56,7 @@ const channels = [
 		content: (
 			<ContactEmail
 				showAddress
-				className="text-foreground font-semibold hover:text-primary transition-colors break-all"
+				className="text-foreground font-semibold hover:text-leaf transition-colors break-all"
 			/>
 		),
 	},
@@ -76,7 +77,7 @@ const channels = [
 		content: (
 			<Link
 				href="/support"
-				className="text-foreground font-semibold hover:text-primary transition-colors"
+				className="text-foreground font-semibold hover:text-leaf transition-colors"
 			>
 				Help &amp; Support
 			</Link>
@@ -97,7 +98,7 @@ const channels = [
 								? { target: "_blank", rel: "noopener noreferrer" }
 								: undefined)}
 							aria-label={label}
-							className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+							className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:border-primary hover:text-leaf transition-colors"
 						>
 							<Icon className="w-4 h-4" />
 						</a>
@@ -110,19 +111,20 @@ const channels = [
 
 export default function ContactPage() {
 	return (
-		<div className="pt-28 pb-20">
+		<div className="pb-24">
 			<JsonLd data={contactPageSchema} />
 
-			<section className="container-premium max-w-6xl mb-12 md:mb-16">
-				<h1 className="text-4xl md:text-6xl font-bold font-outfit text-center leading-tight text-primary">
-					Contact Us
-				</h1>
-			</section>
+			<PageHero
+				crumbs={[{ name: "Contact", path: "/contact" }]}
+				eyebrow="Contact"
+				title="We're right here in Mananthavady"
+				lede="Questions about an order, a restaurant partnership or anything else? Send a message and we'll get back to you."
+			/>
 
-			<section className="container-premium max-w-6xl">
+			<section className="container-premium">
 				<div className="grid grid-cols-1 lg:grid-cols-5 gap-16 lg:gap-24 items-start">
-					<div className="lg:col-span-3 p-6 md:p-10 rounded-3xl bg-secondary/30 border border-primary/10 shadow-lg shadow-black/40">
-						<h2 className="text-2xl md:text-3xl font-bold font-outfit text-primary mb-8">
+					<div className="lg:col-span-3 p-6 md:p-10 rounded-3xl bg-card border border-border">
+						<h2 className="text-2xl md:text-3xl font-display mb-8">
 							Send a message
 						</h2>
 						<ContactForm />
@@ -131,11 +133,11 @@ export default function ContactPage() {
 					<div className="lg:col-span-2 flex flex-col gap-12 pt-6 md:pt-10">
 						{channels.map(({ icon: Icon, title, content }) => (
 							<div key={title} className="flex items-center gap-4">
-								<div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+								<div className="w-11 h-11 rounded-full border border-border text-leaf flex items-center justify-center shrink-0">
 									<Icon className="w-5 h-5" />
 								</div>
 								<div className="min-w-0 space-y-1.5">
-									<h2 className="text-xs font-bold font-outfit uppercase tracking-wider text-muted-foreground">
+									<h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
 										{title}
 									</h2>
 									{content}

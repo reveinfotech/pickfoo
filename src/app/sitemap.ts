@@ -11,13 +11,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
 		lastModified,
 		changeFrequency:
-			path === "/" || path === "/mananthavady" || path === "/blog"
+			path === "/" || path === "/restaurants"
+				? "daily"
+				: path === "/mananthavady" || path === "/blog"
 				? "weekly"
 				: "monthly",
 		priority:
 			path === "/"
 				? 1
-				: path === "/mananthavady" || path === "/wayanad"
+				: path === "/restaurants" || path === "/mananthavady" || path === "/wayanad"
 					? 0.9
 					: path.startsWith("/privacy") ||
 						  path.startsWith("/terms") ||
